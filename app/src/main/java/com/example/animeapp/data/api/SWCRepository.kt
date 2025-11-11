@@ -1,11 +1,11 @@
-package com.example.animeapp.data;
+package com.example.animeapp.data.api
 
 import android.util.Log
+import com.example.animeapp.data.api.SWCService
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
-
 
 object SWCRepository {
     private val _httpClient = OkHttpClient.Builder()                // 1. Opprettelse av klient (privat)

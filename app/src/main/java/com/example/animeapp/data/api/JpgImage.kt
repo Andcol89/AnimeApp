@@ -1,4 +1,4 @@
-package com.example.animeapp.data
+package com.example.animeapp.data.api
 
 import com.google.gson.annotations.SerializedName
 

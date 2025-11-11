@@ -1,8 +1,7 @@
-package com.example.animeapp.data;
+package com.example.animeapp.data.api
 
 import retrofit2.Response
 import retrofit2.http.GET
-import retrofit2.http.Path
 
 interface SWCService {
 
