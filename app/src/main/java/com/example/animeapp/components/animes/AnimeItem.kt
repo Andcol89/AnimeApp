@@ -1,8 +1,9 @@
-package com.example.animeapp.screens.animes
+package com.example.animeapp.components.animes
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -20,14 +21,18 @@ import com.example.animeapp.data.api.Anime
 
 
 @Composable
-fun AnimeItem(anime: Anime) {
+fun AnimeItem(
+    anime: Anime,
+    onClick: (Int)-> Unit) {
 
     Column(
         modifier = Modifier                                 //style
             .padding(start = 20.dp, end = 20.dp)
             .fillMaxWidth()
             .clip(shape = RoundedCornerShape(12.dp))
-            .background(Color(2, 0, 0, 171)),
+            .background(Color(2, 0, 0, 171))
+            .clickable{onClick(anime.id)},
+
         horizontalAlignment = Alignment.CenterHorizontally) //<- midtstiller innhold
 
     {

@@ -1,13 +1,12 @@
 package com.example.animeapp.data.api
 
 import android.util.Log
-import com.example.animeapp.data.api.SWCService
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
-object SWCRepository {
+object APIRepository {
     private val _httpClient = OkHttpClient.Builder()                // 1. Opprettelse av klient (privat)
         .addInterceptor(
             HttpLoggingInterceptor()
@@ -22,13 +21,13 @@ object SWCRepository {
         .addConverterFactory(GsonConverterFactory.create()) // konvertering fra JSON til Kotlin-objekt og vice versa
         .build()
 
-    private val _swcService = _retrofit.create(SWCService::class.java)// 3. Initiering av SWService (privat)
+    private val _apiService = _retrofit.create(APIService::class.java)// 3. Initiering av apiService (privat)
 
 
     suspend fun getAllAnimes() : List<Anime> {                    // 4. Metodene for å gjøre HTTP-kall (åpent)
         // Man skal ha try catch rundt kode som gjør kall til Web API eller Database
         try {
-            val response=_swcService.getAllAnimes()
+            val response=_apiService.getAllAnimes()
 
             if(response.isSuccessful){
                 // body()? sjekker om body() som forventes skal være JSON fra Web APIet er tomt (null)
@@ -43,5 +42,23 @@ object SWCRepository {
             return emptyList()
         }
     }
+
+
+    suspend fun getAnimeById(id: Int): Anime? {
+        return try {
+            val response = _apiService.getAnimeById(id)
+            if (response.isSuccessful) {
+                response.body()?.data
+            } else null
+        } catch (e: Exception) {
+           Log.d("getAnimeById()", e.toString())
+            null
+        }
+    }
+
+
+
+
+
 
 }
