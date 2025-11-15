@@ -29,7 +29,7 @@ fun loadAll() = viewModelScope.launch {
     try{
         isLoadingAnime = true
         error = null
-        animes = APIRepository.getAllAnimes()
+        animes = APIRepository.getAllAnimes() //viktig del. Her henter vi listen
     } catch (e: Exception) {
         error = e.message
     } finally { isLoadingAnime = false }

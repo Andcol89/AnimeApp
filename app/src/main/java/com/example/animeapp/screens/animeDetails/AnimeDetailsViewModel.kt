@@ -25,7 +25,7 @@ class AnimeDetailsViewModel : ViewModel() {
         try {
             isLoading = true
             error = null
-            _anime.value = APIRepository.getAnimeById(id)
+            _anime.value = APIRepository.getAnimeById(id)           // Viktig. Her henter vi en anime fra APiet ut ifra ID.
             if (_anime.value == null) error = "Fant dessverre ikke anime"
         } catch (e: Exception) {
             error = e.message

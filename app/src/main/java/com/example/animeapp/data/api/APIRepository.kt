@@ -25,6 +25,7 @@ object APIRepository {
 
 
     suspend fun getAllAnimes() : List<Anime> {                    // 4. Metodene for å gjøre HTTP-kall (åpent)
+        //
         // Man skal ha try catch rundt kode som gjør kall til Web API eller Database
         try {
             val response=_apiService.getAllAnimes()
